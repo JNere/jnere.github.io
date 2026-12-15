@@ -1,4 +1,6 @@
 ---
+import Blocks from '../Blocks.astro';
+import Steps from '../Steps.astro';
 import '@fontsource/chakra-petch/latin-700.css';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/ibm-plex-mono/latin-500.css';
@@ -56,11 +58,11 @@ const mail=import.meta.env.PUBLIC_CONTACT_EMAIL;
 <div class="metric"><b>10+</b> anos em produtos digitais</div></div></div>
 <div class="panel tools"><div class="window">FERRAMENTAS.SYS</div>
 <div class="logos">{['Figma','Miro','Maze','Hotjar','Webflow','Framer','Bubble','FlutterFlow','ServiceNow','HCL','Google Analytics','Joomla','WordPress','Antigravity','Codex','Vercel'].map((v,i)=><div role="img" aria-label={v} title={v} style={'background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%'}></div>)}</div></div></section>
-<section class="panel timeline" id="trajetoria"><aside><h2>04 /<br/> Trajetória</h2><img src="/art/layer5.svg" alt=""/><span>Fig. 02 / Percurso</span><a href="#formacao">Experiência ↓</a></aside>
+<section class="panel timeline" id="trajetoria"><aside><h2>04 /<br/> Trajetória</h2><Steps /><span>Fig. 02 / Percurso</span><a href="#formacao">Experiência ↓</a></aside>
 <ol>{[['Atual','Bradesco Vida e Previdência','UX Writing','Seguros'],['Projeto','B3 BuySide','Mercado de capitais','BuySide'],['GFT Technologies','Banco Sofisa PJ','Discovery para aplicativo e web','42 jornadas'],['Experiência profissional','B3','Brasil, Bolsa, Balcão','Finanças'],['Energy Brain','Mitsidi','Eficiência energética','Energia']].map(([a,b,c,d])=><li><span>{a}</span><h3>{b}</h3><p>{c}</p><small>{d}</small></li>)}</ol></section>
 <section class="dual" id="formacao"><div class="panel"><div class="window">05 / FORMAÇÃO</div>{['Gestão de Produto','Informática na Educação','Telecomunicações'].map((v,i)=><div class="item"><span>0{i+1}</span>{v}<small>{i===2?'Graduação':'Pós-graduação'}</small></div>)}</div>
 <div class="panel"><div class="window">PRÁTICAS.TXT</div>{['Pesquisa e mapeamento de jornadas','Prototipação e sistemas de design','UX Writing e avaliação heurística'].map(v=><div class="item"><span>›</span>{v}</div>)}</div></section>
 <details class="recs panel"><summary>Recomendações</summary>{quotes.map(([n,role,q],i)=><blockquote><img src={'/assets/'+(i+4)+'.png'} alt="" width="64" height="64"/><p>{q}</p><b>{n} · {role}</b></blockquote>)}</details>
-<section id="contato" class="contact panel"><div><h2>Vamos<br/>conversar?</h2><div class="actions"><a class="cta" href="https://github.com/JNere">GitHub ↗</a>{mail&&<a class="cta" href={'mailto:'+mail}>E-mail ↗</a>}</div></div><img src="/art/layer6.svg" alt=""/></section>
+<section id="contato" class="contact panel"><div><h2>Vamos<br/>conversar?</h2><div class="actions"><a class="cta" href="https://github.com/JNere">GitHub ↗</a>{mail&&<a class="cta" href={'mailto:'+mail}>E-mail ↗</a>}</div></div><Blocks /></section>
 <footer class="bottom"><span>© 2026 / Jáydston Macêdo</span><button hidden id="motion">Pausar animações</button><a href="#inicio">Voltar ao topo ↑</a></footer>
 </main><script src="../motion.ts"></script></body></html>
