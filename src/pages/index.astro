@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/space-grotesk';
+import '@fontsource/chakra-petch/latin-700.css';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/inter/latin-700.css';
@@ -36,35 +36,31 @@ const mail=import.meta.env.PUBLIC_CONTACT_EMAIL;
 <link rel="canonical" href={Astro.site}/></head>
 <body id="inicio">
 <main>
-<div class="bar"><a href="#inicio" class="brand">jm<span>_</span></a><nav><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav><button id="motion" hidden type="button">Pausar animações</button></div>
+<div class="bar"><a href="#inicio" class="brand">JM_</a><nav>{['Início','Projetos','Perfil','Trajetória'].map((v,i)=><a class:list={{active:i===0}} href={'#'+['inicio','projetos','perfil','trajetoria'][i]}>0{i+1}_{v}</a>)}</nav><a class="cta" href="#contato">Contato ↗</a></div>
 <header>
-<div class="intro"><span>PRODUCT DESIGN &nbsp; / &nbsp; UX WRITING</span><h1>Jáydston<br/><em>Macêdo</em></h1><Content/><a class="cta" href="#projetos">Explorar projetos <b>↓</b></a></div>
-<figure><div class="light"><div class="wave"></div></div><div class="print"><div class="top">JM &nbsp; / &nbsp; PORTFÓLIO <b>● ● ●</b></div><div class="photo"><img src="/assets/7.png" alt="Jáydston Macêdo com microfone"/></div></div><figcaption>+10 anos de experiência</figcaption><div class="star" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 10V90 M10 50H90 M22 22L78 78 M22 78L78 22" stroke="currentColor" stroke-width="11"/></svg></div></figure>
-</header>
-<section id="projetos"><div class="row"><h2>Projetos</h2><input id="search" aria-label="Buscar projetos" type="search" placeholder="Buscar projetos"/></div>
-<div class="filters">{['Todos',...new Set(projects.map(p=>p[0]))].map((v,i)=><button aria-pressed={i===0} type="button">{v}</button>)}</div>
-<p id="count" aria-live="polite">8 projetos</p>
-<div class="grid">{projects.map(([area,title,kind,copy],i)=><article data-area={area}>
-<div class="strip"><span>{area}</span><span>0{i+1} / 08</span></div>
-<h3>{title}</h3><p>{kind}</p>
-{i<3&&<a class="read" href={"/projetos/"+["ux-security","padroes-enganosos","analisador"][i]+"/"}>Abrir projeto ↗</a>}<details><summary>Ver resumo</summary><p>{copy}</p></details>
-</article>)}</div></section>
-<section class="services" id="sobre"><h2>Como posso ajudar</h2>
-<dl>{skills.map(([title,desc],i)=><div id={'s'+i}><dt>{title}</dt><dd>{desc}</dd></div>)}</dl></section>
-<section class="bio">
-<div><h2><strong>Experiência</strong> profissional</h2>
-<p>Bradesco Vida e Previdência · Atual</p><p>GFT Technologies</p><p>Mitsidi Eficiência Energética 2020/2021</p><p>Clínica SEER 2019/2020</p><p>Universidade UAB 2017/2020</p><p>Microtec 2011/2017</p></div>
-<div><h2><strong>Educação</strong> acadêmica</h2><p>Pós-graduação em Gestão de Produto, 2024</p><p>Pós-graduação em Informática na Educação, 2008</p><p>Tecnologia em Telecomunicações</p></div>
+<div class="intro"><span>OLÁ, EU SOU</span><h1>JÁYDSTON<br/><em>MACÊDO<span class="cursor">_</span></em></h1>
+<h2>PRODUCT DESIGN + UX WRITING</h2><Content/>
+<div class="actions"><a class="cta" href="#projetos">Ver projetos ↓</a><small>Montes Claros, MG</small></div></div>
+<figure><button id="phone" aria-label="Montar ou separar as camadas do celular" aria-pressed="false">{[0,1,2,3,4].map(n=><img width="640" height="604" src={'/art/layer'+n+'.svg'} alt=""/>)}</button>
+<figcaption>Fig. 01 / Fluxo de interação</figcaption></figure></header>
+<section id="projetos" class="panel"><div class="heading"><h2>02 / Projetos autorais</h2><span>Pesquisa + produto</span></div>
+<div class="cards">{projects.slice(0,3).map(([area,title,kind],i)=><a class="card" href={'/projetos/'+['ux-security','padroes-enganosos','analisador'][i]+'/'}><div class="cover"><img src={'/art/'+(i+8)+'.webp'} alt=""/><b>0{i+1}</b></div><h3>{title}</h3><span>{kind}</span><footer><small>{area}</small><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></footer></a>)}</div>
+<details class="catalog"><summary>Catálogo completo</summary>
+<input type="search" id="search" placeholder="Buscar projetos" aria-label="Buscar projetos"/>
+<div class="filters">{['Todos',...new Set(projects.map(p=>p[0]))].map((v,i)=><button aria-pressed={i===0}>{v}</button>)}</div>
+<p id="count" aria-live="polite">8 projetos</p><div class="grid">{projects.map(([area,title,kind,copy])=><article data-area={area}><details><summary>{title}</summary><p>{kind}</p><p>{copy}</p></details></article>)}</div></details>
 </section>
-<div class="rail"><div class="logos">{['WordPress','Webflow','Framer','HCL','FlutterFlow','Joomla!'].map((v,i)=><img src={i===0?'/assets/2.png':'/assets/'+(14+i)+'.svg'} alt={v}/>)}</div></div>
-<section><h2><strong>Recomendações</strong></h2>
-<div class="quotes">{quotes.map(([name,role,quote],i)=><blockquote><p lang={i===1?'en':'pt-BR'}>{quote}</p><footer><img src={'/assets/'+(4+i)+'.png'} alt="" width="58" height="58"/><div>{name}<small>{role}</small></div></footer></blockquote>)}</div></section>
-<footer id="contato" class="contact"><h2><strong>Vamos conversar?</strong></h2>
-<div class="contactGrid"><div><p>Chegamos ao fim deste portfólio. Que tal uma conversa? Mande um olá e vamos descobrir como podemos gerar valor juntos.</p>
-<a href="#inicio">Voltar ao topo ↑</a></div>
-<form action={mail?'mailto:'+mail:undefined} method="post" enctype="text/plain">
-<input aria-label="Nome" name="Nome" placeholder="Nome" autocomplete="name" required disabled={!mail}/>
-<input aria-label="E-mail" name="Email" type="email" placeholder="E-mail" autocomplete="email" required disabled={!mail}/>
-<button class="cta" disabled={!mail}>Enviar</button>
-{!mail&&<small>Prévia · envio desativado</small>}</form></div></footer>
+<section id="perfil"><div class="panel profile"><div class="window">03 / PERFIL.EXE</div>
+<div class="inner"><div class="person"><img src="/assets/7.png" alt="Jáydston Macêdo" width="156" height="156"/><div><h3>Jáydston<br/>Macêdo</h3><span>Brasil / MG</span></div></div>
+<p>Comecei nas telecomunicações, passei pelo front-end e ensinei design de interfaces. Hoje, escrevo para produtos digitais e pesquiso segurança em UX.</p>
+<div class="metric"><b>10+</b> anos em produtos digitais</div></div></div>
+<div class="panel tools"><div class="window">FERRAMENTAS.SYS</div>
+<div class="logos">{['Figma','Miro','Maze','Hotjar','Webflow','Framer','Bubble','FlutterFlow','ServiceNow','HCL','Google Analytics','Joomla','WordPress','Antigravity','Codex','Vercel'].map((v,i)=><div role="img" aria-label={v} title={v} style={'background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%'}></div>)}</div></div></section>
+<section class="panel timeline" id="trajetoria"><aside><h2>04 /<br/> Trajetória</h2><img src="/art/layer5.svg" alt=""/><span>Fig. 02 / Percurso</span><a href="#formacao">Experiência ↓</a></aside>
+<ol>{[['Atual','Bradesco Vida e Previdência','UX Writing','Seguros'],['Projeto','B3 BuySide','Mercado de capitais','BuySide'],['GFT Technologies','Banco Sofisa PJ','Discovery para aplicativo e web','42 jornadas'],['Experiência profissional','B3','Brasil, Bolsa, Balcão','Finanças'],['Energy Brain','Mitsidi','Eficiência energética','Energia']].map(([a,b,c,d])=><li><span>{a}</span><h3>{b}</h3><p>{c}</p><small>{d}</small></li>)}</ol></section>
+<section class="dual" id="formacao"><div class="panel"><div class="window">05 / FORMAÇÃO</div>{['Gestão de Produto','Informática na Educação','Telecomunicações'].map((v,i)=><div class="item"><span>0{i+1}</span>{v}<small>{i===2?'Graduação':'Pós-graduação'}</small></div>)}</div>
+<div class="panel"><div class="window">PRÁTICAS.TXT</div>{['Pesquisa e mapeamento de jornadas','Prototipação e sistemas de design','UX Writing e avaliação heurística'].map(v=><div class="item"><span>›</span>{v}</div>)}</div></section>
+<details class="recs panel"><summary>Recomendações</summary>{quotes.map(([n,role,q],i)=><blockquote><img src={'/assets/'+(i+4)+'.png'} alt="" width="64" height="64"/><p>{q}</p><b>{n} · {role}</b></blockquote>)}</details>
+<section id="contato" class="contact panel"><div><h2>Vamos<br/>conversar?</h2><div class="actions"><a class="cta" href="https://github.com/JNere">GitHub ↗</a>{mail&&<a class="cta" href={'mailto:'+mail}>E-mail ↗</a>}</div></div><img src="/art/layer6.svg" alt=""/></section>
+<footer class="bottom"><span>© 2026 / Jáydston Macêdo</span><button hidden id="motion">Pausar animações</button><a href="#inicio">Voltar ao topo ↑</a></footer>
 </main><script src="../motion.ts"></script></body></html>
