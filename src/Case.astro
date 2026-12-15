@@ -1,0 +1,12 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import './style.css';
+const {title,area,next,link}=Astro.props.frontmatter;
+---
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} — Jáydston Macêdo</title></head>
+<body><main class="case"><div class="bar"><a class="brand" href="/">jm<span>_</span></a><a href="/#projetos">← Todos os projetos</a></div>
+<header><span>{area}</span><h1>{title}</h1></header>
+<section><div class="story"><slot/></div></section>
+<footer><small>PRÓXIMO PROJETO</small><a href={'/projetos/'+link+'/'}>{next} ↗</a></footer></main></body></html>

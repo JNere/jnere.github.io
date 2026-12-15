@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/inter/latin-700.css';
+const projects=[
+['UX Security','Heurísticas de Segurança em UX','Livro em desenvolvimento','O que vale a pena conferir antes de confirmar um Pix? Proponho uma forma de mapear riscos e medidas preventivas em cada etapa da jornada.'],
+['Pesquisa','Padrões enganosos','Seguros e linguagem','Analiso como a apresentação de custos e das regras de cancelamento em contratos influencia as escolhas de quem contrata um seguro.'],
+['UX Writing','Analisador de textos','Ferramenta de revisão','Desenvolvi uma ferramenta para identificar ambiguidades e revisar a clareza de mensagens em interfaces.'],
+['Produto','Banco Sofisa PJ','Discovery · App e web','Mapeamento de 42 jornadas de clientes empresariais para entender como usam o aplicativo e o internet banking.'],
+['Produto','Bradesco Expresso','Correspondentes bancários','Design de interfaces para o contexto de atendimento em correspondentes bancários.'],
+['Produto','Energy Brain','Mitsidi · Eficiência energética','Projeto de produto digital voltado à análise de informações de eficiência energética.'],
+['Design System','Exodus','Biblioteca de componentes','Organização de componentes e padrões visuais reutilizáveis para interfaces digitais.'],
+['Produto','B3','Mercado financeiro','Experiência profissional na B3, Brasil, Bolsa, Balcão.']
+];
+import '../style.css';
+import { Content } from '../apresentacao.md';
+const skills=[
+['UX Research','Pesquisas qualitativas e quantitativas, análise de dados, testes'],
+['UX Strategy','Mapeamento da jornada, priorização, discovery'],
+['UI Design','Prototipação, arquitetura da informação, UI Kit'],
+['Design System','Tokenização, componentes, bibliotecas, templates'],
+['Low-Code','Webflow, WordPress, FlutterFlow, Volt MX e Framer']
+];
+const quotes=[
+['Karl Christian','Product Owner, B3','Tive a oportunidade de trabalhar e conhecer o Jaydston no projeto no qual sou Product Owner. Jaydston sempre demonstrou ser um profissional diferenciado…'],
+['Katia Vione','Lecturer in Forensic','I have worked with Jaydston to redevelop my website. His professionalism and expertise made the whole process very smooth.'],
+['Israel Oliveira','Full-stack dev','O Dato, é assim que o chamamos. Uma pessoa do bem e que sempre está disponível a ajudar o próximo. Alguém que acima de tudo se prepara para estar apto a entregar o melhor de si…']
+];
+const mail=import.meta.env.PUBLIC_CONTACT_EMAIL;
+---
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Jáydston Macêdo — Product Design e UX</title>
+<meta name="description" content="Portfólio de Jáydston Macêdo. Projetos de produto digital, pesquisa, design de interfaces e segurança em UX."/>
+<link rel="canonical" href={Astro.site}/></head>
+<body id="inicio">
+<main>
+<div class="bar"><a href="#inicio" class="brand">jm<span>_</span></a><nav><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav><button id="motion" hidden type="button">Pausar animações</button></div>
+<header>
+<div class="intro"><span>PRODUCT DESIGN &nbsp; / &nbsp; UX WRITING</span><h1>Jáydston<br/><em>Macêdo</em></h1><Content/><a class="cta" href="#projetos">Explorar projetos <b>↓</b></a></div>
+<figure><div class="light"><div class="wave"></div></div><div class="print"><div class="top">JM &nbsp; / &nbsp; PORTFÓLIO <b>● ● ●</b></div><div class="photo"><img src="/assets/7.png" alt="Jáydston Macêdo com microfone"/></div></div><figcaption>+10 anos de experiência</figcaption><div class="star" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 10V90 M10 50H90 M22 22L78 78 M22 78L78 22" stroke="currentColor" stroke-width="11"/></svg></div></figure>
+</header>
+<section id="projetos"><div class="row"><h2>Projetos</h2><input id="search" aria-label="Buscar projetos" type="search" placeholder="Buscar projetos"/></div>
+<div class="filters">{['Todos',...new Set(projects.map(p=>p[0]))].map((v,i)=><button aria-pressed={i===0} type="button">{v}</button>)}</div>
+<p id="count" aria-live="polite">8 projetos</p>
+<div class="grid">{projects.map(([area,title,kind,copy],i)=><article data-area={area}>
+<div class="strip"><span>{area}</span><span>0{i+1} / 08</span></div>
+<h3>{title}</h3><p>{kind}</p>
+{i<3&&<a class="read" href={"/projetos/"+["ux-security","padroes-enganosos","analisador"][i]+"/"}>Abrir projeto ↗</a>}<details><summary>Ver resumo</summary><p>{copy}</p></details>
+</article>)}</div></section>
+<section class="services" id="sobre"><h2>Como posso ajudar</h2>
+<dl>{skills.map(([title,desc],i)=><div id={'s'+i}><dt>{title}</dt><dd>{desc}</dd></div>)}</dl></section>
+<section class="bio">
+<div><h2><strong>Experiência</strong> profissional</h2>
+<p>Bradesco Vida e Previdência · Atual</p><p>GFT Technologies</p><p>Mitsidi Eficiência Energética 2020/2021</p><p>Clínica SEER 2019/2020</p><p>Universidade UAB 2017/2020</p><p>Microtec 2011/2017</p></div>
+<div><h2><strong>Educação</strong> acadêmica</h2><p>Pós-graduação em Gestão de Produto, 2024</p><p>Pós-graduação em Informática na Educação, 2008</p><p>Tecnologia em Telecomunicações</p></div>
+</section>
+<div class="rail"><div class="logos">{['WordPress','Webflow','Framer','HCL','FlutterFlow','Joomla!'].map((v,i)=><img src={i===0?'/assets/2.png':'/assets/'+(14+i)+'.svg'} alt={v}/>)}</div></div>
+<section><h2><strong>Recomendações</strong></h2>
+<div class="quotes">{quotes.map(([name,role,quote],i)=><blockquote><p lang={i===1?'en':'pt-BR'}>{quote}</p><footer><img src={'/assets/'+(4+i)+'.png'} alt="" width="58" height="58"/><div>{name}<small>{role}</small></div></footer></blockquote>)}</div></section>
+<footer id="contato" class="contact"><h2><strong>Vamos conversar?</strong></h2>
+<div class="contactGrid"><div><p>Chegamos ao fim deste portfólio. Que tal uma conversa? Mande um olá e vamos descobrir como podemos gerar valor juntos.</p>
+<a href="#inicio">Voltar ao topo ↑</a></div>
+<form action={mail?'mailto:'+mail:undefined} method="post" enctype="text/plain">
+<input aria-label="Nome" name="Nome" placeholder="Nome" autocomplete="name" required disabled={!mail}/>
+<input aria-label="E-mail" name="Email" type="email" placeholder="E-mail" autocomplete="email" required disabled={!mail}/>
+<button class="cta" disabled={!mail}>Enviar</button>
+{!mail&&<small>Prévia · envio desativado</small>}</form></div></footer>
+</main><script src="../motion.ts"></script></body></html>
